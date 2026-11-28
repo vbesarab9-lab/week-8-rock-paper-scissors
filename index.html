@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week 8 - Rock, Paper, Scissors</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #edf2f7; color: #183153; text-align: center; padding: 40px 16px; }
+    main { max-width: 560px; margin: auto; background: white; padding: 30px; border-radius: 16px; }
+    button { padding: 12px 18px; margin: 6px; border: 0; border-radius: 8px; background: #2457c5; color: white; font-size: 17px; cursor: pointer; }
+    button:hover { background: #163c91; }
+    button:focus-visible { outline: 3px solid #e5a400; outline-offset: 3px; }
+    #result { font-size: 22px; font-weight: bold; min-height: 28px; }
+    .rules { color: #526078; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Rock, Paper, Scissors</h1>
+    <p>Choose your move to play against the computer.</p>
+    <button type="button" onclick="play('rock')">Rock</button>
+    <button type="button" onclick="play('paper')">Paper</button>
+    <button type="button" onclick="play('scissors')">Scissors</button>
+    <section aria-live="polite">
+      <p id="choices">Your choice: - | Computer choice: -</p>
+      <p id="result">Ready to play?</p>
+      <p id="score">You: 0 | Computer: 0 | Draws: 0</p>
+    </section>
+    <button type="button" onclick="resetGame()">Reset score</button>
+    <p class="rules">Rock beats scissors. Scissors beats paper. Paper beats rock.<br>Matching choices are a draw.</p>
+  </main>
+  <script>
+    let playerScore = 0;
+    let computerScore = 0;
+    let draws = 0;
+
+    function play(playerChoice) {
+      // Generate an integer from 0 to 2 and choose the computer's move.
+      const randomNumber = Math.floor(Math.random() * 3);
+      let computerChoice;
+      if (randomNumber === 0) {
+        computerChoice = 'rock';
+      } else if (randomNumber === 1) {
+        computerChoice = 'paper';
+      } else {
+        computerChoice = 'scissors';
+      }
+
+      let result;
+      // Check a draw first, then each possible winning combination.
+      if (playerChoice === computerChoice) {
+        result = 'It is a draw!';
+        draws++;
+      } else if (playerChoice === 'rock' && computerChoice === 'scissors') {
+        result = 'You win! Rock beats scissors.';
+        playerScore++;
+      } else if (playerChoice === 'paper' && computerChoice === 'rock') {
+        result = 'You win! Paper beats rock.';
+        playerScore++;
+      } else if (playerChoice === 'scissors' && computerChoice === 'paper') {
+        result = 'You win! Scissors beats paper.';
+        playerScore++;
+      } else {
+        result = 'Computer wins! ' + computerChoice + ' beats ' + playerChoice + '.';
+        computerScore++;
+      }
+
+      document.getElementById('choices').textContent =
+        'Your choice: ' + playerChoice + ' | Computer choice: ' + computerChoice;
+      document.getElementById('result').textContent = result;
+      updateScore();
+    }
+
+    function updateScore() {
+      document.getElementById('score').textContent =
+        'You: ' + playerScore + ' | Computer: ' + computerScore + ' | Draws: ' + draws;
+    }
+
+    function resetGame() {
+      playerScore = 0;
+      computerScore = 0;
+      draws = 0;
+      document.getElementById('choices').textContent = 'Your choice: - | Computer choice: -';
+      document.getElementById('result').textContent = 'Ready to play?';
+      updateScore();
+    }
+  </script>
+</body>
+</html>
